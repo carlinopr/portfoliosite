@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Jimenez | Senior Technical Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --text:#e5e7eb;
+      --muted:#cbd5e1;
+      --accent:#38bdf8;
+      --light:#f8fafc;
+      --dark:#0b1220;
+      --shadow:0 18px 40px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body,h1,h2,h3,h4,h5,h6{font-family:"Lato",sans-serif}
+    body,html{margin:0;height:100%;color:var(--muted);line-height:1.75;background:var(--dark)}
+    .hero-section,.showcase-section,.contact-banner{
+      position:relative;background-attachment:fixed;background-position:center;background-repeat:no-repeat;background-size:cover
+    }
+    .hero-section{
+      min-height:100vh;
+      background-image:linear-gradient(rgba(8,15,30,.55), rgba(8,15,30,.72)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');
+    }
+    .showcase-section{
+      min-height:360px;
+      background-image:linear-gradient(rgba(7,12,24,.55), rgba(7,12,24,.7)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80');
+    }
+    .contact-banner{
+      min-height:360px;
+      background-image:linear-gradient(rgba(7,12,24,.55), rgba(7,12,24,.72)), url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1600&q=80');
+    }
+    .topbar{position:fixed;top:0;width:100%;z-index:1000;transition:all .3s ease}
+    .nav-shell{display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+    .nav-shell a{color:var(--light);text-decoration:none;padding:10px 14px;display:inline-block;font-weight:700;letter-spacing:.04em;border-radius:8px}
+    .nav-shell a:hover{background:rgba(255,255,255,.12)}
+    .nav-brand{font-weight:900}
+    .menu-toggle{display:none}
+    .topbar.scrolled{background:rgba(255,255,255,.96);box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .topbar.scrolled a{color:#111827}
+    .topbar.scrolled a:hover{background:#e5e7eb}
+    .mobile-menu{display:none;background:rgba(255,255,255,.98);box-shadow:var(--shadow)}
+    .mobile-menu a{display:block;color:#111827;text-decoration:none;padding:14px 18px;font-weight:700;border-top:1px solid #e5e7eb}
+    .center-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+    .hero-card{background:rgba(15,23,42,.62);color:var(--light);padding:20px 28px;border-radius:18px;letter-spacing:.15em;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+    .hero-card .big-title{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:900;margin:0 0 8px 0}
+    .hero-card .sub-title{font-size:clamp(.95rem,1.8vw,1.15rem);letter-spacing:.08em;margin:0}
+    .content-wrap{max-width:1080px;margin:0 auto;padding:72px 20px}
+    .section-title{text-align:center;color:var(--light);margin:0 0 10px 0;font-size:2rem;letter-spacing:.08em}
+    .section-subtitle{text-align:center;margin:0 0 28px 0;color:#93c5fd}
+    .surface{background:linear-gradient(180deg, rgba(17,24,39,.94), rgba(17,24,39,.9));border:1px solid rgba(255,255,255,.06);border-radius:20px;box-shadow:var(--shadow)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:26px}
+    .profile-card img{width:100%;max-width:420px;border-radius:18px;display:block;margin:0 auto;box-shadow:var(--shadow)}
+    .nameplate{text-align:center;color:var(--light);font-weight:700;margin-top:14px;font-size:1.1rem}
+    .skills-block{padding:8px 26px 30px 26px}
+    .skill-row{margin:18px 0}
+    .skill-label{color:var(--light);font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+    .meter{background:#334155;border-radius:999px;overflow:hidden}
+    .meter > span{display:block;padding:6px 10px;text-align:center;color:#fff;background:linear-gradient(90deg, var(--accent), #2563eb);font-weight:700;border-radius:999px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(90deg, #111827, #0f172a);margin-top:30px;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+    .stat-item{text-align:center;padding:26px 12px;color:var(--light)}
+    .stat-item .num{display:block;font-size:2rem;font-weight:900;color:var(--accent)}
+    .showcase-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--light);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:18px}
+    .project-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .project-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;cursor:pointer;transition:transform .2s ease, opacity .2s ease;box-shadow:var(--shadow)}
+    .project-grid img:hover{transform:translateY(-4px);opacity:.92}
+    .gallery-note{text-align:center;margin:0 0 24px 0}
+    .contact-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:26px;padding:26px}
+    .map-card img{width:100%;border-radius:16px;display:block;box-shadow:var(--shadow)}
+    .contact-lines{color:var(--light);font-size:1.05rem;margin-bottom:20px}
+    .contact-lines i{color:var(--accent);width:28px}
+    input, textarea{width:100%;padding:14px 12px;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#e5e7eb;outline:none;font:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .primary-btn{border:none;border-radius:12px;background:var(--accent);color:#082032;padding:14px 18px;font-weight:900;cursor:pointer;letter-spacing:.05em;margin-top:14px;float:right}
+    footer{text-align:center;background:#020617;padding:42px 18px;color:#cbd5e1}
+    .to-top{display:inline-block;text-decoration:none;color:#0f172a;background:#e2e8f0;padding:12px 16px;border-radius:12px;font-weight:900;margin-bottom:16px}
+    .socials i{font-size:1.4rem;margin:0 8px;color:#cbd5e1}
+    .socials i:hover{color:var(--accent)}
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;padding:36px 18px;text-align:center}
+    .lightbox-content{max-width:1000px;margin:0 auto}
+    .lightbox img{max-width:100%;max-height:75vh;border-radius:16px}
+    .lightbox-caption{color:#fff;margin-top:10px;font-size:1.05rem}
+    .lightbox-close{position:absolute;right:18px;top:14px;font-size:2rem;color:#fff;cursor:pointer;font-weight:900}
+    @media (max-width:900px){
+      .about-grid,.contact-grid,.project-grid{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      .hero-section,.showcase-section,.contact-banner{background-attachment:scroll}
+      .menu-toggle{display:inline-block}
+      .desktop-links{display:none}
+      .about-grid,.contact-grid,.project-grid,.row-2{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr}
+    }
+    .profile-img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 15px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="nav-shell">
+      <a href="#home" class="nav-brand">CARLOS JIMENEZ</a>
+      <div class="desktop-links">
+        <a href="#home">HOME</a>
+        <a href="#about"><i class="fa fa-user"></i> ABOUT</a>
+        <a href="#showcase"><i class="fa fa-th"></i> SHOWCASE</a>
+        <a href="#contact"><i class="fa fa-envelope"></i> CONTACT</a>
+      </div>
+      <a href="javascript:void(0)" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Open navigation">
+        <i class="fa fa-bars"></i>
+      </a>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu">
+      <a href="#about" onclick="toggleMobileMenu()">ABOUT</a>
+      <a href="#showcase" onclick="toggleMobileMenu()">SHOWCASE</a>
+      <a href="#contact" onclick="toggleMobileMenu()">CONTACT</a>
+    </nav>
+  </header>
+
+  <section class="hero-section" id="home">
+    <div class="center-screen">
+      <div class="hero-card">
+        <h1 class="big-title">CARLOS JIMENEZ</h1>
+        <p class="sub-title">SENIOR TECHNICAL LEAD | .NET ENGINEER | AZURE | SQL</p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="content-wrap" id="about">
+      <h2 class="section-title">ABOUT ME</h2>
+      <p class="section-subtitle"><em>Enterprise software engineer focused on reliability, cloud support, and technical leadership</em></p>
+
+      <div class="surface">
+        <div class="about-grid">
+          <div class="profile-card">
+              <img src="images/me.jpeg" alt="Carlos Jimenez" class="profile-img">
+            <div class="nameplate"><i class="fa fa-user"></i> Carlos Jimenez</div>
+          </div>
+
+          <div>
+            <p>
+              Welcome to my website. I am Carlos Jimenez, a Senior Technical Lead with more than 10 years of experience
+              building, supporting, and improving enterprise applications. My background includes .NET development,
+              SQL design, Azure support, IBM BPM, Linux server administration, and production support for business-critical systems.
+            </p>
+            <p>
+              I currently work at <strong>HCLTech</strong>, where I support enterprise .NET applications, help maintain high-availability environments,
+              mentor team members, and contribute to technical solutions for aerospace-focused projects.
+            </p>
+            <p>
+              Before HCLTech, I worked at <strong>DXC Technology</strong> on projects for major clients including Boeing, Pratt & Whitney,
+              Sikorsky, and Lockheed Martin. I also started my career at <strong>WJ Automation</strong>, working with industrial automation systems,
+              PLC-related solutions, and technical support.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-block">
+          <p class="section-subtitle" style="margin-top:0;">I'M REALLY GOOD AT</p>
+
+          <div class="skill-row">
+            <div class="skill-label"><i class="fa fa-laptop"></i> .NET Development & Enterprise Applications</div>
+            <div class="meter"><span style="width:92%">92%</span></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label"><i class="fa fa-database"></i> SQL, Database Design & Data Support</div>
+            <div class="meter"><span style="width:88%">88%</span></div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-label"><i class="fa fa-cloud"></i> Azure, Production Support & System Reliability</div>
+            <div class="meter"><span style="width:85%">85%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><span class="num">10+</span>Years in Software</div>
+        <div class="stat-item"><span class="num">4+</span>Major Enterprise Clients</div>
+        <div class="stat-item"><span class="num">3</span>Core Focus Areas</div>
+        <div class="stat-item"><span class="num">24/7</span>Support Mindset</div>
+      </div>
+    </section>
+
+    <section class="showcase-section" id="showcase">
+      <div class="showcase-title">Professional Showcase</div>
+    </section>
+
+    <section class="content-wrap">
+      <h2 class="section-title">FEATURED HIGHLIGHTS</h2>
+      <p class="gallery-note"><em>Sample visuals for technology, engineering, cloud, and modern work environments. Click an image to enlarge.</em></p>
+
+      <div class="project-grid">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Software engineering workspace" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80" alt="Application monitoring dashboard" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" alt="Cloud and network infrastructure" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80" alt="Technical collaboration meeting" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80" alt="Code editor and development screen" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="Data and systems architecture" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80" alt="Enterprise technology planning" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80" alt="Programming and software design" onclick="openLightbox(this)">
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+      <span class="lightbox-close">&times;</span>
+      <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+    </div>
+
+    <section class="contact-banner">
+      <div class="showcase-title">CONTACT</div>
+    </section>
+
+    <section class="content-wrap" id="contact">
+      <h2 class="section-title">WHERE I WORK</h2>
+      <p class="section-subtitle"><em>Currently working with HCLTech and open to connecting about software engineering opportunities</em></p>
+
+      <div class="surface">
+        <div class="contact-grid">
+          <div class="map-card">
+            <img src="images/polk_county.jpg" alt="Location and travel placeholder image">
+          </div>
+
+          <div>
+            <div class="contact-lines">
+              <div><i class="fa fa-map-marker"></i>Polk City, Florida</div>
+              <div><i class="fa fa-briefcase"></i> Current Company: HCLTech</div>
+              <div><i class="fa fa-phone"></i> Phone: 787-672-2507</div>
+              <div><i class="fa fa-envelope"></i> Email: carlinopr@gmail.com</div>
+              <div><i class="fa fa-linkedin"></i> LinkedIn: linkedin.com/in/jimenez-carlos-/</div>
+            </div>
+
+            <p>
+              If you would like to connect regarding enterprise software development, .NET engineering,
+              Azure support, production support, or technical leadership opportunities, feel free to send a message.
+            </p>
+
+            <form onsubmit="event.preventDefault(); alert('Thanks for your message! This demo form is ready to be connected to a real email service.');">
+              <div class="row-2">
+                <input type="text" placeholder="Name" name="name" required>
+                <input type="email" placeholder="Email" name="email" required>
+              </div>
+              <textarea placeholder="Message" name="message" required></textarea>
+              <button class="primary-btn" type="submit"><i class="fa fa-paper-plane"></i> SEND MESSAGE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="to-top"><i class="fa fa-arrow-up"></i> Back to Top</a>
+    <div class="socials">
+      <i class="fa fa-github"></i>
+      <i class="fa fa-linkedin"></i>
+      <i class="fa fa-envelope"></i>
+    </div>
+    <p>© 2026 Carlos Jimenez. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openLightbox(imageElement) {
+      document.getElementById("lightboxImage").src = imageElement.src;
+      document.getElementById("lightbox").style.display = "block";
+      document.getElementById("lightboxCaption").textContent = imageElement.alt;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+
+    function updateHeaderOnScroll() {
+      const header = document.getElementById("topbar");
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenu.style.display = mobileMenu.style.display === "block" ? "none" : "block";
+    }
+
+    window.onscroll = updateHeaderOnScroll;
+  </script>
+</body>
+</html>
